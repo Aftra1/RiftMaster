@@ -146,6 +146,8 @@ main{max-width:1320px;margin:0 auto;padding:clamp(18px,3vw,36px) max(3vw,14px) 6
 .card.tilt:not(.missing) .face::before{opacity:.18}.card.tilt.r3:not(.missing) .face::before{opacity:.3}.card.tilt.r4:not(.missing) .face::before,.card.tilt.r5:not(.missing) .face::before{opacity:.5}.card.tilt[data-sh]:not(.missing) .face::before{opacity:.8}
 .pban{position:relative;height:150px;margin:0 0 18px;border:1px solid var(--line);overflow:hidden;background:#010a13}.pban>.skb,.pban>.pim{position:absolute;inset:0;overflow:hidden;container-type:size;display:block}.pban>.pim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.pban>.pbg{filter:blur(18px) brightness(.5) saturate(1.3);transform:scale(1.15)}.pban>.pfg{left:auto;width:min(300px,48%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%);mask-image:linear-gradient(90deg,transparent,#000 35%)}.pban::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(1,10,19,.75),transparent 55%)}.pban .pbt{position:absolute;left:18px;bottom:14px;z-index:1;display:grid;gap:2px}.pban .pbt b{font:800 20px Cinzel,serif;color:var(--gold2);letter-spacing:.04em}.pban .pbt small{color:var(--mute);font-size:13px}.pban .pbx{position:absolute;right:10px;top:10px;z-index:1}
 .pub .pban{margin:-6px -6px 14px}
+.rkhex{width:92px;height:104px;display:grid;place-content:center;text-align:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 55%,#0a1428),#091428 75%);box-shadow:inset 0 0 0 2px var(--rc)}.rkhex b{font:800 15px Cinzel,serif;color:#fff;text-shadow:0 0 10px var(--rc);max-width:84px;line-height:1.1}.rkhex small{font:800 18px Cinzel,serif;color:var(--rc)}.rkbar i{background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 50%,#0a1428),var(--rc))!important}
+.rk{display:inline-flex;align-items:center;gap:5px;margin-left:8px;font-size:12px;font-weight:700;color:var(--rc)}.rk i{width:10px;height:11px;background:var(--rc);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .setg{margin-bottom:16px}.setg h3{font-size:15px;letter-spacing:.06em;color:var(--gold);margin-bottom:10px}
 .sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
 .set{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 8px;text-align:left;padding:10px 12px;background:#010a13;border:1px solid var(--line);border-left:3px solid var(--sc);color:var(--ink)}
@@ -705,11 +707,11 @@ nav{grid-area:nav;justify-content:space-around;border-top:1px solid var(--line)}
 
   <section class="view" id="v-prof" hidden>
     <div class="vh"><div><h1>Profil</h1><p>Ton classement, tes collections, tes succès, tes vitrines et tes favoris.</p></div><div class="comp" id="achSum"></div></div>
-    <div class="frame lvf" style="margin-bottom:22px"><div class="pban" id="pBan" hidden></div><p class="foot" id="banHint" style="margin:0 0 14px">Astuce : ouvre la fiche d’un champion ou d’un skin que tu possèdes et clique sur « Bannière de profil » pour décorer ton profil.</p><h2>Niveau et titre</h2><div class="lvcard" id="lvCard"></div>
+    <div class="frame lvf" style="margin-bottom:22px"><div class="pban" id="pBan" hidden></div><div class="lvcard rkcard" id="rkCard" style="margin-bottom:18px"></div><p class="foot" id="banHint" style="margin:0 0 14px">Astuce : ouvre la fiche d’un champion ou d’un skin que tu possèdes et clique sur « Bannière de profil » pour décorer ton profil.</p><h2>Niveau et titre</h2><div class="lvcard" id="lvCard"></div>
       <h2 style="margin-top:18px">Titres <small id="titCnt" style="margin-left:auto;font:600 13px Barlow;letter-spacing:0;text-transform:none;color:var(--mute);order:2"></small></h2><div class="tits" id="titList"></div></div>
     <div class="frame" style="margin-bottom:22px"><h2>Classement</h2>
       <div class="bhead"><p class="foot" id="boardNote">Le classement compare les collections de toutes les personnes avec qui tu partages le jeu.</p><button class="mute" id="boardOpt" aria-pressed="true">Je participe</button></div>
-      <div class="chips btabs" id="bTabs" role="group" aria-label="Type de classement"><button type="button" data-bm="cards">Cartes</button><button type="button" data-bm="ul">Ultra légendaires</button><button type="button" data-bm="lv">Niveau</button><button type="button" data-bm="skn">Skins</button><button type="button" data-bm="sh">Brillantes</button><button type="button" data-bm="gb">Défi</button><button type="button" data-bm="ach">Succès</button><button type="button" data-bm="rg">Par région</button></div>
+      <div class="chips btabs" id="bTabs" role="group" aria-label="Type de classement"><button type="button" data-bm="rk">Rang</button><button type="button" data-bm="cards">Cartes</button><button type="button" data-bm="ul">Challenger</button><button type="button" data-bm="lv">Niveau</button><button type="button" data-bm="skn">Skins</button><button type="button" data-bm="sh">Brillantes</button><button type="button" data-bm="gb">Défi</button><button type="button" data-bm="ach">Succès</button><button type="button" data-bm="rg">Par région</button></div>
       <div class="regs bregs" id="bRegs" hidden></div>
       <div class="scroll"><table class="board"><thead><tr><th class="n">#</th><th>Joueur</th><th class="n" id="bMetH">Cartes</th><th class="n">Cartes</th><th class="n">Album</th></tr></thead><tbody id="boardBody"></tbody></table></div><p class="foot" style="margin-top:8px">Clique sur un joueur pour voir son profil public et lui proposer un échange.</p></div>
     <div class="frame" style="margin-bottom:22px"><h2>Échanges</h2><div id="trList"></div></div>
@@ -736,17 +738,17 @@ nav{grid-area:nav;justify-content:space-around;border-top:1px solid var(--line)}
         <h2>Rareté</h2>
         <p>Comme sur WikiMasters où une page très lue est une carte rare, ici une carte est rare quand elle domine la méta.</p>
         <p><b>Champions :</b> moitié rang au pick rate, moitié rang au win rate, sur les 173 champions. <b>Objets :</b> rang au pick rate seul (part des joueurs qui finissent l'objet).</p>
-        <table id="rarTable"><thead><tr><th>Rareté</th><th class="n">Cartes</th><th class="n">Chance</th><th class="n">Essence</th></tr></thead><tbody></tbody></table>
+        <p>Les 6 raretés portent le nom des rangs classés, de <b>Fer</b> (la plus courante) à <b>Challenger</b> (la plus rare).</p><p><b>Ton rang de collectionneur</b> (Profil) monte de Fer IV à Challenger selon tes cartes différentes : Fer 1 point, Argent 3, Or 8, Diamant 20, Maître 50, Challenger 120.</p><table id="rarTable"><thead><tr><th>Rareté</th><th class="n">Cartes</th><th class="n">Chance</th><th class="n">Essence</th></tr></thead><tbody></tbody></table>
       </div>
       <div class="frame">
         <h2>Boosters</h2>
-        <p>1 booster toutes les 10 minutes, jusqu'à 10 en réserve. Tous les 10 boosters ouverts, le suivant est <b>doré</b> : aucune carte commune et au moins une Légendaire ou mieux.</p>
+        <p>1 booster toutes les 10 minutes, jusqu'à 10 en réserve. Tous les 10 boosters ouverts, le suivant est <b>doré</b> : aucune carte Fer et au moins une Maître ou mieux.</p>
         <p>Les doublons se recyclent en essence ; 100 essence = 1 booster. Les skins et les cartes brillantes ✦ sont comptés à part : ils ne comptent jamais comme doublons et ne sont jamais recyclés, fusionnés ni échangés.</p>
         <p><b>Série de connexion :</b> récupère ta récompense chaque jour. Le jour 7 donne 2 boosters et rend le suivant doré, puis la série recommence au jour 1. Un jour manqué la remet à zéro.</p>
         <p><b>Défi Plus ou moins :</b> chaque série de 5 bonnes réponses rapporte 15 essence, jusqu'à 100 essence par jour. Les flèches ↑ et ↓ du clavier permettent de répondre.</p>
         <p><b>Énigmes du jour :</b> 4 modes (Classique, Emoji, Illustration, Titre) avec un champion mystère par jour, le même pour tout le monde. Essais illimités : 60 essence en 1 essai, 40 en 2-3, 25 en 4-6, 15 au-delà. Bonus de 15 essence si tu reconnais le skin dans le mode Illustration. Le Draft du jour rapporte 1 booster et 50 essence si ton équipe respecte les règles du jour. Les Pronostics se résolvent à chaque nouveau patch : 40 essence par bon pronostic.</p>
         <p><b>Niveau :</b> chaque booster, carte nouvelle, mission, série ou succès rapporte de l'XP. Chaque niveau donne 1 booster, tous les 5 niveaux +150 essence, et certains niveaux débloquent des titres à afficher dans le classement. <b>Cartes brillantes :</b> chaque carte tirée a 2 % de chance d'être brillante, marquée d'un badge ✦.</p>
-        <p><b>Classements et échanges :</b> dans le Profil, compare-toi par cartes, Ultra légendaires, niveau, brillantes, Défi, succès ou région. Clique sur un joueur pour voir son profil public (vitrines, régions terminées) et lui proposer d’échanger jusqu’à 3 doublons contre 3 des siens. Tes cartes proposées sont mises de côté et te sont rendues si l’échange est refusé ou annulé.</p>
+        <p><b>Classements et échanges :</b> dans le Profil, compare-toi par rang, cartes, Challenger, niveau, brillantes, Défi, succès ou région. Clique sur un joueur pour voir son profil public (vitrines, régions terminées) et lui proposer d’échanger jusqu’à 3 doublons contre 3 des siens. Tes cartes proposées sont mises de côté et te sont rendues si l’échange est refusé ou annulé.</p>
         <p><b>Jouer sur téléphone :</b> ouvre le jeu dans le navigateur de ton téléphone, puis utilise « Ajouter à l’écran d’accueil » (Safari : bouton Partager ; Chrome : menu ⋮) pour le lancer comme une application.</p>
         <p><b>Skins :</b> quand tu tires un champion, il y a 8 % de chance que ce soit un de ses skins à la place (le champion est ajouté à ta collection s’il te manquait, sans créer de doublon). Tes skins se trouvent dans la fiche de leur champion (clique sur un champion pour les voir). Les skins sont tirés selon leur gamme : Standard et Épique sont courants, Légendaire plus rare, Mythique, Ultime, Transcendant et Exalté très rares. Un skin en double rapporte de l’essence. Dans la fiche d’un champion, choisis un skin obtenu comme illustration de sa carte (skin favori). Les <b>gammes de skins</b> (Gardiens des étoiles, PROJET, K/DA…) sont des collections du Profil : termine-en une pour gagner 1 à 3 boosters.</p>
         <p><b>Atelier hextech :</b> chaque booster a 15 % de chance de donner un fragment de clé et 8 % de donner un coffre. 3 fragments = 1 clé ; une clé ouvre un coffre (un skin garanti + 50 essence). La fusion transforme 3 doublons d’une rareté en une carte au hasard de la rareté supérieure. La boutique du jour propose 4 cartes différentes chaque jour contre de l’essence.</p>
@@ -1069,12 +1071,12 @@ const RAW_I=`3047|Coques en acier|1200|17.6|B
 3004|Manamune|2900|0.09|P`;
 
 const RAR=[
- {n:'Commun',c:'#8d8d8d',drop:50,ess:5},
- {n:'Peu commun',c:'#3fae5f',drop:27,ess:10},
- {n:'Rare',c:'#3a8fe0',drop:13,ess:25},
- {n:'Super rare',c:'#a456e8',drop:6.5,ess:60},
- {n:'Légendaire',c:'#f0a030',drop:2.8,ess:150},
- {n:'Ultra légendaire',c:'#ff4d6d',drop:.7,ess:400}];
+ {n:'Fer',c:'#8a7e78',drop:50,ess:5},
+ {n:'Argent',c:'#a9bccb',drop:27,ess:10},
+ {n:'Or',c:'#e6b450',drop:13,ess:25},
+ {n:'Diamant',c:'#6f8dff',drop:6.5,ess:60},
+ {n:'Maître',c:'#b65ce6',drop:2.8,ess:150},
+ {n:'Challenger',c:'#43d6f0',drop:.7,ess:400}];
 const CUTS=[.35,.60,.78,.90,.97,1]; // part cumulée du catalogue, du plus commun au plus rare
 const LANE={T:'Top',J:'Jungle',M:'Mid',B:'ADC',S:'Support'};const LIMG={T:'top',J:'jungle',M:'mid',B:'bot',S:'support'};
 const CLS={F:'Combattant',T:'Tank',M:'Mage',A:'Assassin',D:'Tireur',S:'Support'};
@@ -3337,6 +3339,17 @@ let uiLast=0;document.addEventListener('click',e=>{const b=e.target.closest('but
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let tc=null;
  document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(tc&&tc!==c){tc.classList.remove('tilt');tc.style.removeProperty('--rx');tc.style.removeProperty('--ry');tc=null}if(!c||c.classList.contains('down'))return;tc=c;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilt');c.style.setProperty('--ry',((x-.5)*16).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y)*16).toFixed(2)+'deg');c.style.setProperty('--mx',(x*100).toFixed(1)+'%');c.style.setProperty('--my',(y*100).toFixed(1)+'%');c.style.setProperty('--ha',((x-.5)*60).toFixed(1)+'deg')},{passive:true});
  document.addEventListener('pointerleave',()=>{if(tc){tc.classList.remove('tilt');tc=null}})}
+/* rang du joueur (Fer IV -> Challenger) selon la collection */
+const RKW=[1,3,8,20,50,120],RKT=[['Fer','#8a7e78'],['Bronze','#b0794d'],['Argent','#a9bccb'],['Or','#e6b450'],['Platine','#3fb6a8'],['Émeraude','#2fbf71'],['Diamant','#6f8dff'],['Maître','#b65ce6'],['Grand Maître','#e0505a'],['Challenger','#43d6f0']];
+function rkScore(){return own().reduce((a,c)=>a+RKW[c.r],0)}
+const RKMAX=()=>ALL.reduce((a,c)=>a+RKW[c.r],0);
+function rkOf(sc){const f=sc/RKMAX();const st=[];for(let t=0;t<7;t++)for(let d=0;d<4;d++)st.push({t,d:4-d});const th=i=>.62*Math.pow(i/28,1.6);
+ if(f>=.9)return{t:9,d:0,lo:.9,hi:1,f};if(f>=.78)return{t:8,d:0,lo:.78,hi:.9,f};if(f>=.62)return{t:7,d:0,lo:.62,hi:.78,f};
+ let i=0;while(i<27&&f>=th(i+1))i++;return{...st[i],lo:th(i),hi:th(i+1),f}}
+function rkName(r){return RKT[r.t][0]+(r.d?' '+['','I','II','III','IV'][r.d]:'')}
+function rkHTML(sc,sm){const r=rkOf(sc);return `<span class="rk${sm?' sm':''}" style="--rc:${RKT[r.t][1]}"><i></i>${rkName(r)}</span>`}
+function renderRank(){const e=$('rkCard');if(!e)return;const sc=rkScore(),r=rkOf(sc),M=RKMAX(),need=Math.ceil(r.hi*M)-sc,p=Math.min(100,Math.max(0,(r.f-r.lo)/(r.hi-r.lo)*100));
+ e.innerHTML=`<div class="rkhex" style="--rc:${RKT[r.t][1]}"><b>${RKT[r.t][0]}</b><small>${r.d?['','I','II','III','IV'][r.d]:'&nbsp;'}</small></div><div class="lvi"><small>Rang de collectionneur</small><h3>${rkName(r)}</h3><div class="lvbar rkbar" style="--rc:${RKT[r.t][1]}"><i style="width:${r.t===9?100:p}%"></i></div><p>${sc.toLocaleString('fr-FR')} points${r.t===9?' · rang maximum':` · encore ${need.toLocaleString('fr-FR')} pour le rang suivant`}. Chaque carte différente rapporte selon sa rareté : ${RAR.map((x,i)=>`${x.n} ${RKW[i]}`).join(' · ')}.</p></div>`}
 function favSk(c){const k=(S.skfav||{})[c.id];return k&&(S.skins||{})[k]&&BY[k]||null}
 function cardHTML(c,o={}){const rc=RAR[c.r].c;const shn=o.shiny!==undefined?o.shiny:!o.missing&&(S.shiny||{})[c.key]>0;const sub=c.t==='v'?`${c.ch.name} · Skin ${c.gn}`:c.t==='c'?`${LANE[c.lane]} · ${c.cls.split('').map(k=>CLS[k]).join(' / ')}`:c.t==='s'?'Sort d’invocateur':c.t==='k'?`Rune clé · ${TREEN[c.cat]}`:`${ICAT[c.cat]} · ${c.gold} or`;const pch=o.pch!==false&&!o.down&&c.prev?Math.sign(c.r-c.prev.r):0;
  const tag2=c.t==='c'?`PR ${c.pr}% · WR ${c.wr}%`:`Pick rate ${c.pr}%`;
@@ -3455,7 +3468,7 @@ function renderAlbum(){{const sig=[...document.querySelectorAll('#v-album input'
  list.sort(cmp);const tg=$('setTag');tg.hidden=!setF;if(setF)tg.textContent=setF.n+'  ✕';
  const lim=albLim;$('grid').innerHTML=list.length?list.slice(0,lim).map(c=>cardHTML(c,{missing:!cntOf(c.key),cnt:cntOf(c.key)})).join('')+(list.length>lim?`<div class="more"><button class="btn" id="moreBtn">Afficher plus (${list.length-lim} restantes)</button></div>`:''):'<p class="empty">Aucune carte ne correspond.</p>';if($('moreBtn'))$('moreBtn').onclick=()=>{albLim+=240;renderAlbum()};
  const own=k=>ALL.filter(c=>c.t===k&&S.coll[c.key]).length;
- document.querySelectorAll('[data-for=fRar] [data-v]').forEach(b=>{if(b.dataset.v==='')return;const i=+b.dataset.v,P=POOL[i].filter(c=>!ft||c.t===ft);b.innerHTML=`<span><i class="dot" style="background:${RAR[i].c}"></i>${i===5?'Ultra lég.':RAR[i].n}</span><em>${P.filter(c=>S.coll[c.key]).length}/${P.length}</em>`});
+ document.querySelectorAll('[data-for=fRar] [data-v]').forEach(b=>{if(b.dataset.v==='')return;const i=+b.dataset.v,P=POOL[i].filter(c=>!ft||c.t===ft);b.innerHTML=`<span><i class="dot" style="background:${RAR[i].c}"></i>${RAR[i].n}</span><em>${P.filter(c=>S.coll[c.key]).length}/${P.length}</em>`});
  const TL={'':['Toutes',ALL],c:['Champions',champs],i:['Objets',items],s:['Sorts',spells],k:['Runes',runes]};document.querySelectorAll('[data-ft]').forEach(b=>{const v=b.dataset.ft;const[n,L]=TL[v];b.innerHTML=`${n} <small>${L.filter(c=>S.coll[c.key]).length}/${L.length}</small>`});
  {const act=['q','fLane','fReg','fCls','fRar','fOwn'].some(id=>$(id).value)||$('sort').value!=='rar';$('clrF').hidden=!act}$('count').textContent=`${list.length} carte${list.length>1?'s':''}`;
  const isSk=ft==='v',TT=isSk?SKINS.length:ALL.length,tot=isSk?skCount():ownedKeys().length,pc=Math.floor(tot/TT*1000)/10,C=2*Math.PI*27;
@@ -3566,7 +3579,7 @@ function renderLv(){const L=lvl(),x=S.xp||0,n=need(L);$('lvTop').textContent=L;$
 const REGT={demacia:'Champion de Demacia',noxus:'Général de Noxus',ionia:'Sage d’Ionia',freljord:'Fils du Freljord','piltover':'Inventeur de Piltover',zaun:'Chimiste de Zaun',shurima:'Ascendant de Shurima','mount-targon':'Élu de Targon','shadow-isles':'Spectre des Îles obscures',bilgewater:'Capitaine de Bilgewater',void:'Héraut du Néant',ixtal:'Élémentaliste d’Ixtal','bandle-city':'Yordle de Bandle',unaffiliated:'Vagabond de Runeterra'};
 const TIT=[{id:'inv',n:'Invocateur',d:'Titre de départ',ok:()=>1},
  {id:'lv5',n:'Apprenti du Rift',d:'Atteins le niveau 5',lv:5,ok:()=>lvl()>=5},{id:'lv10',n:'Vétéran',d:'Atteins le niveau 10',lv:10,ok:()=>lvl()>=10},{id:'lv20',n:'Héros de Runeterra',d:'Atteins le niveau 20',lv:20,ok:()=>lvl()>=20},{id:'lv30',n:'Légende vivante',d:'Atteins le niveau 30',lv:30,ok:()=>lvl()>=30},
- {id:'ul5',n:'Chasseur d’Ultra',d:'Possède 5 cartes Ultra légendaires',ok:()=>own().filter(c=>c.r===5).length>=5},
+ {id:'ul5',n:'Chasseur de Challenger',d:'Possède 5 cartes Challenger',ok:()=>own().filter(c=>c.r===5).length>=5},
  {id:'sh1',n:'Éclat',d:'Obtiens une carte brillante',ok:()=>Object.keys(S.shiny||{}).length>=1},{id:'sh10',n:'Prismatique',d:'Possède 10 cartes brillantes différentes',ok:()=>Object.keys(S.shiny||{}).length>=10},
  {id:'meta',n:'Expert de la méta',d:'Fais une série de 10 au Défi',ok:()=>!!(S.ach||{}).g10},{id:'fid',n:'Fidèle',d:'Tiens une série de connexion de 7 jours',ok:()=>!!(S.ach||{}).stk7},
  {id:'sk50',n:'Icône de mode',d:'Obtiens 50 skins différents',ok:()=>skCount()>=50},{id:'myth',n:'Prestigieux',d:'Obtiens un skin Mythique ou mieux',ok:()=>SKINS.some(k=>k.r===5&&(S.skins||{})[k.key])},
@@ -3984,7 +3997,7 @@ function dleGuess(m,c){const G=dleGame(m),A=DLP[m]?DLP[m].a:dleAnswer(m);if(G.wo
 /* draft du jour */
 const ROLES=['T','J','M','B','S'];
 function drCons(){const d=today(),rand=seeded(hash('draft'+d));const regs=EVR.filter(r=>champs.some(c=>c.reg===r));const R1=regs[Math.floor(rand()*regs.length)];let R2;do R2=regs[Math.floor(rand()*regs.length)];while(R2===R1);const cls=['F','T','M','A','D','S'][Math.floor(rand()*6)];
- const ALLC=[{t:`Au moins 1 champion de ${RG[R1][0]}`,f:L=>L.some(c=>c.reg===R1)},{t:`Aucun champion de ${RG[R2][0]}`,f:L=>!L.some(c=>c.reg===R2)},{t:`Au moins 2 champions de classe ${CLS[cls]}`,f:L=>L.filter(c=>c.cls.includes(cls)).length>=2},{t:'Au moins 2 cartes Légendaire ou mieux',f:L=>L.filter(c=>c.r>=4).length>=2},{t:'5 régions différentes',f:L=>new Set(L.map(c=>c.reg)).size===5},{t:'Au moins 3 champions de la même région',f:L=>Object.values(L.reduce((a,c)=>(a[c.reg]=(a[c.reg]||0)+1,a),{})).some(n=>n>=3)},{t:'Aucune carte Ultra légendaire',f:L=>!L.some(c=>c.r===5)}];
+ const ALLC=[{t:`Au moins 1 champion de ${RG[R1][0]}`,f:L=>L.some(c=>c.reg===R1)},{t:`Aucun champion de ${RG[R2][0]}`,f:L=>!L.some(c=>c.reg===R2)},{t:`Au moins 2 champions de classe ${CLS[cls]}`,f:L=>L.filter(c=>c.cls.includes(cls)).length>=2},{t:'Au moins 2 cartes Maître ou mieux',f:L=>L.filter(c=>c.r>=4).length>=2},{t:'5 régions différentes',f:L=>new Set(L.map(c=>c.reg)).size===5},{t:'Au moins 3 champions de la même région',f:L=>Object.values(L.reduce((a,c)=>(a[c.reg]=(a[c.reg]||0)+1,a),{})).some(n=>n>=3)},{t:'Aucune carte Challenger',f:L=>!L.some(c=>c.r===5)}];
  const pick=[];while(pick.length<2){const c=ALLC[Math.floor(rand()*ALLC.length)];if(pick.includes(c))continue;if(pick.length&&[ALLC[4],ALLC[5]].includes(c)&&[ALLC[4],ALLC[5]].includes(pick[0]))continue;pick.push(c)}return[{t:'Un champion par rôle (Top, Jungle, Mid, ADC, Support)',f:L=>L.length===5},...pick]}
 let drSlot=null;
 function drRender(){S.draft=S.draft&&S.draft.d===today()?S.draft:{d:today(),t:{},done:0};const D=S.draft,L=ROLES.map(r=>BY[D.t[r]]).filter(Boolean),cons=drCons();const okAll=cons.every(c=>c.f(L));
@@ -4057,7 +4070,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('keydown',e=>{if(!$('dlg').open)return;if(e.key==='ArrowLeft'){e.preventDefault();navCard(-1)}else if(e.key==='ArrowRight'){e.preventDefault();navCard(1)}});
 let tx=null;$('dlg').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('dlg').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60)navCard(dx<0?1:-1)},{passive:true});
 function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-const MIS=[{t:'Ouvre 3 boosters',k:'o',g:3},{t:'Obtiens 4 nouvelles cartes',k:'n',g:4},{t:'Tire une carte Super rare ou mieux',k:'s',g:1},{t:'Recycle 3 doublons',k:'r',g:3},{t:'Ouvre 5 boosters',k:'o',g:5}];
+const MIS=[{t:'Ouvre 3 boosters',k:'o',g:3},{t:'Obtiens 4 nouvelles cartes',k:'n',g:4},{t:'Tire une carte Diamant ou mieux',k:'s',g:1},{t:'Recycle 3 doublons',k:'r',g:3},{t:'Ouvre 5 boosters',k:'o',g:5}];
 function day(){const d=today();if(!S.day||S.day.d!==d)S.day={d,o:0,n:0,s:0,r:0,free:0,mc:0};return S.day}
 function mission(){const d=day();return MIS[hash(d.d)%MIS.length]}
 const STK=[{e:20},{e:30},{p:1},{e:40},{p:1},{e:60},{p:2,g:1}];
@@ -4070,7 +4083,7 @@ function renderStreak(){const st=stkState(),cur=st.slot;
 function claimStreak(){const st=stkState();if(st.claimed)return;const x=STK[st.slot];wk().sk++;addXP(20);S.stk={n:st.n,last:today(),best:Math.max(st.n,(S.stk&&S.stk.best)||0)};
  let msg;if(x.p){S.packs+=x.p;if(x.g){S.pity=9;msg=`Jour 7 : +${x.p} boosters et ton prochain booster sera doré !`}else msg=`Jour ${st.slot+1} : +1 booster`}else{S.ess+=x.e;msg=`Jour ${st.slot+1} : +${x.e} essence`}
  save();renderAll();toast(msg);say(msg)}
-const WMIS=[{k:'o',g:20,t:'Ouvre 20 boosters',rw:{p:2}},{k:'n',g:15,t:'Obtiens 15 nouvelles cartes',rw:{p:2}},{k:'l',g:3,t:'Tire 3 cartes Légendaire ou mieux',rw:{e:150}},{k:'r',g:20,t:'Recycle 20 doublons',rw:{e:120}},{k:'g',g:25,t:'Donne 25 bonnes réponses au Défi',rw:{p:1}},{k:'dm',g:4,t:'Réussis 4 missions du jour',rw:{p:2}},{k:'sk',g:5,t:'Récupère 5 récompenses de série',rw:{e:100}}];
+const WMIS=[{k:'o',g:20,t:'Ouvre 20 boosters',rw:{p:2}},{k:'n',g:15,t:'Obtiens 15 nouvelles cartes',rw:{p:2}},{k:'l',g:3,t:'Tire 3 cartes Maître ou mieux',rw:{e:150}},{k:'r',g:20,t:'Recycle 20 doublons',rw:{e:120}},{k:'g',g:25,t:'Donne 25 bonnes réponses au Défi',rw:{p:1}},{k:'dm',g:4,t:'Réussis 4 missions du jour',rw:{p:2}},{k:'sk',g:5,t:'Récupère 5 récompenses de série',rw:{e:100}}];
 function wk(){const w=wkId();if(!S.wk||S.wk.w!==w)S.wk={w,o:0,n:0,l:0,r:0,g:0,dm:0,sk:0,ev:0,cl:{}};return S.wk}
 function wmis(){const h=hash(wkId()),a=h%WMIS.length;let b=(h>>4)%WMIS.length;if(b===a)b=(b+1)%WMIS.length;return[WMIS[a],WMIS[b],{k:'ev',g:8,t:`Obtiens 8 cartes de ${RG[evReg()][0]}`,rw:{p:2},ev:1}]}
 const rwTxt=r=>r.p?`+${r.p} booster${r.p>1?'s':''}`:`+${r.e} essence`;
@@ -4092,15 +4105,15 @@ const ACH=[
  {id:'b50',n:'Pilleur Hextech',d:'Ouvre 50 boosters',g:50,v:()=>S.opened,e:80},
  {id:'b100',n:'Coffre sans fond',d:'Ouvre 100 boosters',g:100,v:()=>S.opened,e:150},
  {id:'gold',n:'Éclat doré',d:'Ouvre un booster doré',g:1,v:()=>S.goldOpened||0,e:30},
- {id:'sr',n:'Super trouvaille',d:'Obtiens une carte Super rare',g:1,v:()=>own().filter(c=>c.r>=3).length,e:20},
- {id:'lg',n:'Légende vivante',d:'Obtiens une carte Légendaire',g:1,v:()=>own().filter(c=>c.r>=4).length,e:50},
- {id:'ul',n:'Ultra rare !',d:'Obtiens une carte Ultra légendaire',g:1,v:()=>own().filter(c=>c.r===5).length,e:100},
+ {id:'sr',n:'Super trouvaille',d:'Obtiens une carte Diamant',g:1,v:()=>own().filter(c=>c.r>=3).length,e:20},
+ {id:'lg',n:'Légende vivante',d:'Obtiens une carte Maître',g:1,v:()=>own().filter(c=>c.r>=4).length,e:50},
+ {id:'ul',n:'Ultra rare !',d:'Obtiens une carte Challenger',g:1,v:()=>own().filter(c=>c.r===5).length,e:100},
  {id:'roles',n:'Tous les postes',d:'Possède un champion de chaque rôle',g:5,v:()=>new Set(own().filter(c=>c.t==='c').map(c=>c.lane)).size,e:25},
  {id:'it30',n:'Boutique du Rift',d:'Possède 30 objets différents',g:30,v:()=>own().filter(c=>c.t==='i').length,e:40},
  {id:'c25',n:'Collectionneur',d:'Possède 25 cartes différentes',g:25,v:()=>ownedKeys().length,e:20},
  {id:'c75',n:'Archiviste',d:'Possède 75 cartes différentes',g:75,v:()=>ownedKeys().length,e:50},
  {id:'c150',n:'Gardien de l’album',d:'Possède 150 cartes différentes',g:150,v:()=>ownedKeys().length,e:100},
- {id:'ulall',n:'Panthéon',d:'Possède toutes les Ultra légendaires',g:POOL[5].length,v:()=>own().filter(c=>c.r===5).length,e:300},
+ {id:'ulall',n:'Panthéon',d:'Possède toutes les Challenger',g:POOL[5].length,v:()=>own().filter(c=>c.r===5).length,e:300},
  {id:'call',n:'Maître du Rift',d:'Complète tout l’album',g:ALL.length,v:()=>ownedKeys().length,e:500},
  {id:'rec',n:'Recycleur',d:'Recycle tes premiers doublons',g:1,v:()=>S.recycled||0,e:10},
  {id:'fav',n:'Coup de cœur',d:'Ajoute 5 cartes en favori',g:5,v:()=>Object.keys(S.fav||{}).filter(k=>BY[k]).length,e:10},
@@ -4117,7 +4130,7 @@ const TRO=on=>`<img class="tro${on?' on':''}" src="sc/ui/trophy.webp" alt="">`;
 function renderStats(){renderTitles();const rc=S.rc||[0,0,0,0,0,0],tot=rc.reduce((a,b)=>a+b,0),gt=(S.rcg||[]).reduce((a,b)=>a+b,0),bb=S.best&&BY[S.best];
  const kp=(k,v)=>`<div class="hk"><span>${k}</span><b>${v}</b></div>`;
  $('stats').innerHTML=`<div class="stk">${kp('Boosters ouverts',S.opened||0)}${kp('Boosters dorés',S.goldOpened||0)}${kp('Cartes tirées',tot+gt)}${kp('Skins',`${skCount()}/${SKINS.length}`)}${kp('Cartes brillantes',Object.keys(S.shiny||{}).filter(k=>BY[k]).length)}${kp('Meilleure carte',bb?`<span style="color:${RAR[bb.r].c}">${esc(bb.name)}</span>`:'—')}</div>`+(tot?`<div class="scroll"><table class="stt"><thead><tr><th>Rareté</th><th class="n">Tirées</th><th class="n">Ta chance</th><th class="n">Taux officiel</th><th class="n">Écart</th></tr></thead><tbody>${RAR.map((r,i)=>{const mine=rc[i]/tot*100,off=ODDS[i]*100,d=mine-off;return `<tr><td><i class="dot" style="background:${r.c}"></i>${r.n}</td><td class="n">${rc[i]}</td><td class="n">${mine.toFixed(1).replace('.',',')} %</td><td class="n">${off.toFixed(1).replace('.',',')} %</td><td class="n ${d>=0?'up':'dn'}">${d>=0?'+':''}${d.toFixed(1).replace('.',',')}</td></tr>`}).join('')}</tbody></table></div><p class="foot">Boosters normaux uniquement (les boosters dorés faussent les taux). Comptage depuis la mise à jour du ${DATE}.</p>`:'<p class="foot">Ouvre des boosters pour comparer ta chance aux taux officiels. Comptage depuis la mise à jour du '+DATE+'.</p>')}
-function renderProf(){S.ach=S.ach||{};renderStats();renderBan();const n=ACH.filter(a=>S.ach[a.id]).length;
+function renderProf(){S.ach=S.ach||{};renderStats();renderBan();renderRank();const n=ACH.filter(a=>S.ach[a.id]).length;
  $('achSum').innerHTML=`<div><b>${n}/${ACH.length}</b><small>succès débloqués · ${ACH.filter(a=>S.ach[a.id]).reduce((s,a)=>s+a.e,0)} essence gagnée</small></div>`;
  $('achList').innerHTML=ACH.map(a=>{const on=!!S.ach[a.id],v=Math.min(a.v(),a.g);return `<div class="ach${on?' on':''}">${TRO(on)}<b>${a.n}</b><em>+${a.e} essence</em><small>${a.d}${on?'':` · ${v}/${a.g}`}</small><span class="prb"><i style="width:${on?100:v/a.g*100}%"></i></span></div>`}).join('');
  const V=S.vit||[];
@@ -4135,10 +4148,10 @@ const SETS=[
 function checkSets(){S.sets=S.sets||{};const got=[];for(const s of SETS){if(!S.sets[s.id]&&s.cards.every(c=>cntOf(c.key))){S.sets[s.id]=Date.now();S.packs+=s.b;got.push(s)}}if(got.length)addXP(60*got.length);
  if(got.length){save();toast(got.length>1?`${got.length} collections terminées ! +${got.reduce((a,s)=>a+s.b,0)} boosters`:`Collection « ${got[0].n} » terminée : +${got[0].b} booster${got[0].b>1?'s':''}`);say('Collection terminée : '+got.map(s=>s.n).join(', '))}}
 let setF=null,boardDB=null,boardRef=null,boardU=null,board=null,boardMe=null,boardLast='',boardT=0;
-function boardStats(){const o=own();const rg={};for(const c of o)if(c.t==='c')rg[c.reg]=(rg[c.reg]||0)+1;const V=(S.vit||[]).slice(0,2).map(v=>({n:String(v.n).slice(0,30),k:v.k.filter(k=>BY[k]).slice(0,8)}));return{skn:skCount(),rg,sh:Object.keys(S.shiny||{}).filter(k=>BY[k]).length,gb:Math.max(0,...Object.values((S.game&&S.game.best)||{})),bc:S.best&&BY[S.best]?S.best:'',bn:S.banner&&BY[S.banner]&&cntOf(S.banner)?banKey(S.banner):'',sets:Object.keys(S.sets||{}).filter(k=>k.startsWith('r-')),vit:V,dp:ownedKeys().filter(k=>S.coll[k]>1),cards:o.length,ul:o.filter(c=>c.r===5).length,lg:o.filter(c=>c.r===4).length,ach:Object.keys(S.ach||{}).length,lv:lvl(),tt:titleN(S.title||'inv'),pct:Math.round(o.length/ALL.length*1000)/10}}
+function boardStats(){const o=own();const rg={};for(const c of o)if(c.t==='c')rg[c.reg]=(rg[c.reg]||0)+1;const V=(S.vit||[]).slice(0,2).map(v=>({n:String(v.n).slice(0,30),k:v.k.filter(k=>BY[k]).slice(0,8)}));return{skn:skCount(),rg,sh:Object.keys(S.shiny||{}).filter(k=>BY[k]).length,gb:Math.max(0,...Object.values((S.game&&S.game.best)||{})),bc:S.best&&BY[S.best]?S.best:'',bn:S.banner&&BY[S.banner]&&cntOf(S.banner)?banKey(S.banner):'',sets:Object.keys(S.sets||{}).filter(k=>k.startsWith('r-')),vit:V,dp:ownedKeys().filter(k=>S.coll[k]>1),cards:o.length,rk:o.reduce((a,c)=>a+RKW[c.r],0),ul:o.filter(c=>c.r===5).length,lg:o.filter(c=>c.r===4).length,ach:Object.keys(S.ach||{}).length,lv:lvl(),tt:titleN(S.title||'inv'),pct:Math.round(o.length/ALL.length*1000)/10}}
 function pushBoard(){if(!boardRef)return;clearTimeout(boardT);boardT=setTimeout(async()=>{try{if(S.noBoard){if(boardLast!=='off'){await boardRef.delete();boardLast='off'}return}const st=boardStats(),js=JSON.stringify(st);if(js===boardLast)return;boardLast=js;await boardRef.set({...st,upd:Date.now()})}catch(e){if(e&&e.code==='invalid_argument'){boardRef=null;$('boardNote').textContent='Tu peux voir le classement, mais pas y apparaître : demande à la personne qui t’a partagé le jeu de te donner l’accès « Contributeur ».'}}},1500)}
-const BMET={cards:{n:'Cartes',v:r=>r.cards||0},ul:{n:'Ultra lég.',v:r=>r.ul||0},lv:{n:'Niveau',v:r=>r.lv||1},skn:{n:'Skins',v:r=>r.skn||0},sh:{n:'Brillantes',v:r=>r.sh||0},gb:{n:'Défi',v:r=>r.gb||0},ach:{n:'Succès',v:r=>r.ach||0},rg:{n:'Région',v:r=>(r.rg||{})[bReg]||0}};
-let bMet='cards',bReg='noxus',profCache={};
+const BMET={rk:{n:'Rang',v:r=>r.rk||0},cards:{n:'Cartes',v:r=>r.cards||0},ul:{n:'Challenger',v:r=>r.ul||0},lv:{n:'Niveau',v:r=>r.lv||1},skn:{n:'Skins',v:r=>r.skn||0},sh:{n:'Brillantes',v:r=>r.sh||0},gb:{n:'Défi',v:r=>r.gb||0},ach:{n:'Succès',v:r=>r.ach||0},rg:{n:'Région',v:r=>(r.rg||{})[bReg]||0}};
+let bMet='rk',bReg='noxus',profCache={};
 async function renderBoard(){const b=$('boardBody');if(!b)return;$('boardOpt').setAttribute('aria-pressed',!S.noBoard);$('boardOpt').textContent=S.noBoard?'Je ne participe pas':'Je participe';
  $('bTabs').querySelectorAll('[data-bm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bm===bMet));$('bRegs').hidden=bMet!=='rg';$('bRegs').querySelectorAll('[data-br]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.br===bReg));
  const M=BMET[bMet];$('bMetH').textContent=bMet==='rg'?RG[bReg][0]:M.n;
@@ -4148,7 +4161,7 @@ async function renderBoard(){const b=$('boardBody');if(!b)return;$('boardOpt').s
  const miss=rows.map(r=>r.id).filter(id=>!profCache[id]);if(miss.length&&boardU){try{Object.assign(profCache,await boardU.profiles(miss))}catch(e){}}
  const tot=bMet==='rg'?champs.filter(c=>c.reg===bReg).length:0;
  b.innerHTML='';rows.forEach((r,i)=>{const tr=document.createElement('tr');tr.dataset.pid=r.id;tr.tabIndex=0;tr.className='brow'+(r.id===boardMe?' me':'');const p=profCache[r.id]||{};
-  tr.innerHTML=`<td class="n ${i<3?'r'+(i+1):''}">${i+1}</td><td><span class="pl">${p.avatarUrl?`<img alt="" src="${p.avatarUrl}">`:''}<span class="nm"></span>${r.lv?`<em class="blv">Niv. ${+r.lv||1}</em>`:''}</span><small class="btt"></small></td><td class="n bm">${M.v(r)}${tot?`<small>/${tot}</small>`:''}</td><td class="n">${+r.cards||0}</td><td class="n">${fr(+r.pct||0)} %</td>`;
+  tr.innerHTML=`<td class="n ${i<3?'r'+(i+1):''}">${i+1}</td><td><span class="pl">${p.avatarUrl?`<img alt="" src="${p.avatarUrl}">`:''}<span class="nm"></span>${r.lv?`<em class="blv">Niv. ${+r.lv||1}</em>`:''}${r.rk!=null?rkHTML(+r.rk||0,1):''}</span><small class="btt"></small></td><td class="n bm">${bMet==='rk'?(+r.rk||0).toLocaleString('fr-FR'):M.v(r)}${tot?`<small>/${tot}</small>`:''}</td><td class="n">${+r.cards||0}</td><td class="n">${fr(+r.pct||0)} %</td>`;
   tr.querySelector('.nm').textContent=pName(r.id);tr.querySelector('.btt').textContent=String(r.tt||'').slice(0,40);b.appendChild(tr)})}
 const pName=id=>{const p=profCache[id]||{};return (p.name||(id===boardMe?'Toi':'Joueur'))+(id===boardMe?' (toi)':'')};
 /* ---------- profil public ---------- */
@@ -4156,7 +4169,7 @@ function openPub(id){const r=(board||[]).find(x=>x.id===id);if(!r)return;const d
  const sets=(r.sets||[]).filter(k=>RG[k.slice(2)]);const V=(r.vit||[]).map(v=>({n:v.n,k:(v.k||[]).filter(k=>BY[k])})).filter(v=>v.k.length);const bc=BY[r.bc];
  const dp=(r.dp||[]).filter(k=>BY[k]),want=dp.filter(k=>!S.coll[k]);
  d.innerHTML=`<div class="frame pub"><button class="x" aria-label="Fermer">×</button>${r.bn&&BY[r.bn]?`<div class="pban">${banHTML(r.bn)}</div>`:""}<div class="pubh">${p.avatarUrl?`<img class="pav" alt="" src="${p.avatarUrl}">`:''}<div class="lvhex sm"><b>${+r.lv||1}</b><small>niveau</small></div><div><h3 id="pubN"></h3><div class="dsub" id="pubT"></div></div></div>
-  <div class="stk">${[['Cartes',`${+r.cards||0}/${ALL.length}`],['Ultra lég.',+r.ul||0],['Skins',+r.skn||0],['Brillantes',+r.sh||0],['Succès',`${+r.ach||0}/${ACH.length}`],['Record au Défi',+r.gb||0]].map(([k,v])=>`<div class="hk"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+  <div class="stk">${[['Cartes',`${+r.cards||0}/${ALL.length}`],['Challenger',+r.ul||0],['Skins',+r.skn||0],['Brillantes',+r.sh||0],['Succès',`${+r.ach||0}/${ACH.length}`],['Record au Défi',+r.gb||0]].map(([k,v])=>`<div class="hk"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
   ${bc?`<p class="pubb">Meilleure carte : <b style="color:${RAR[bc.r].c}">${esc(bc.name)}</b> · ${RAR[bc.r].n}</p>`:''}
   <h4>Régions terminées</h4><div class="pubr">${sets.length?sets.map(k=>`<img src="sc/reg/${k.slice(2)}.webp" alt="${RG[k.slice(2)][0]}" title="${RG[k.slice(2)][0]}">`).join(''):'<span class="foot">Aucune pour l’instant.</span>'}</div>
   ${V.map((v,i)=>`<h4 class="pvn" data-i="${i}"></h4><div class="grid pubg">${v.k.map(k=>cardHTML(BY[k],{shiny:false})).join('')}</div>`).join('')||'<h4>Vitrines</h4><p class="foot">Aucune vitrine publique.</p>'}
