@@ -32,3 +32,10 @@ Un nouveau champion absent de `REGM` est rangé dans « Runeterra » en attendan
 - `RAW_S` (sorts d'invocateur : clé|id|nom|pick rate) et `RAW_K` (runes clés : id|nom|arbre|pick rate) se remplissent avec les mêmes appels `/v1/builds/...` : champs `summoners` (pickrate × parties de chaque paire) et `runes.primaryRuneId` (champ `games`), divisés par le nombre de parties couvertes.
 - Icônes : Data Dragon `cdn/<version>/img/spell/<image>` pour les sorts, `cdn/img/<icon>` de `runesReforged.json` pour les runes, converties en `img/s/<clé>.webp` et `img/r/<id>.webp`.
 - À chaque nouveau patch : ajouter l'ancien patch dans `ARCH` (lignes `id|pr|wr|ban` pour les champions, `id:pr` séparés par `;` pour les objets), puis mettre `PREV` sur ce patch. Les flèches ▲ ▼ et la page « Ce qui a bougé » se recalculent toutes seules.
+
+## Cartes « La Faille » (ajouté le 30/11/2026)
+- Données dans `RAW_F` (index.html) : `id|nom|groupe|rareté 0-5|fichier image|description|taux de victoire de l'âme`.
+- Rareté fixée à la main selon l'importance en partie, sauf les 6 dragons : classés entre eux selon le taux de victoire
+  de leur âme (`dragonSouls` dans `/v1/builds/<champion>` sur DPM.LOL, moyenne pondérée par le nombre de parties).
+- Images `img/f/` : icônes HUD officielles (CommunityDragon `game/assets/characters/sru_*/hud/`, Data Dragon pour les balises)
+  et emblèmes SVG originaux pour les cartes abstraites (or, voies, structures, moments de partie).
